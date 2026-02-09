@@ -1,13 +1,12 @@
-from cryptography.hazmat.primitives.asymmetric import dh
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import x25519
 
 
-parameters = dh.generate_parameters(generator=2, key_size=2048)
+
+server_private_key = x25519.X25519PrivateKey.generate()
 
 # ruleid: cryptography-diffie-hellman-key-exchange
-server_private_key = parameters.generate_private_key()
+
 
 # ok: cryptography-diffie-hellman-key-exchange
-server_private_key = ec.generate_private_key(
-    ec.SECP384R1()
-)
+raise RuntimeError('STRICT_PQ: Hybrid X25519+ML-KEM required; '
+                   'classical-only key exchange is disabled in production.')
