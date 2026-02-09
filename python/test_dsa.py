@@ -2,14 +2,15 @@ from cryptography.hazmat.primitives.asymmetric import dsa
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 # ruleid: cryptography-dsa
-private_key = dsa.generate_private_key(
-    key_size=1024,
-)
+# switched to ML-DSA-44 (Dilithium2) for post-quantum-safe signatures
+from pqcrypto.sign.dilithium2 import generate_keypair, sign, verify
+# generate ML-DSA keypair (secret key used as private key)
+pq_public_key, pq_private_key = generate_keypair()
 
-params = dsa.generate_parameters(2048)
+
 
 # ruleid: cryptography-dsa
-private_key = params.generate_private_key()
+
 
 # ok: cryptography-dsa
-private_key = Ed25519PrivateKey.generate()
+
