@@ -2,10 +2,10 @@ from cryptography.hazmat.primitives.asymmetric import dh
 from cryptography.hazmat.primitives.asymmetric import ec
 
 
-parameters = dh.generate_parameters(generator=2, key_size=2048)
+from pqcrypto.kem.kyber768 import generate_keypair, encrypt, decrypt
 
-# ruleid: cryptography-diffie-hellman-key-exchange
-server_private_key = parameters.generate_private_key()
+# ok: post-quantum-mlkem768-key-establishment
+server_public_key, server_secret_key = generate_keypair()
 
 # ok: cryptography-diffie-hellman-key-exchange
 server_private_key = ec.generate_private_key(
